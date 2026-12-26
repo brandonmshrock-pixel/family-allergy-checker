@@ -2,6 +2,8 @@
 // All allergy decisions happen in analyze.mjs. Nothing here may change a status.
 import { createEngine } from './analyze.mjs';
 import { startUpdates } from './updates.js';
+import { readCode } from './barcode.js';
+import { lookup } from './lookup.js';
 
 const $ = id => document.getElementById(id);
 const html = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,6 +21,8 @@ const EXAMPLE = 'Enriched wheat flour (wheat flour, niacin), sugar, canola oil, 
 
 let rules, analyze;
 let checkedText = null; // the exact text the visible result belongs to
+let product = null;     // the looked-up product the text came from, until someone edits the text
+let camera = null, scanning = false, lookupId = 0;
 
 // ---------- drawing ----------
 function findHtml(f) {
@@ -81,9 +85,91 @@ function drawDate() {
   $('dmon').textContent = f({ month: 'short' });
 }
 
+// ---------- scanning ----------
+const FALLBACK = 'Paste or type the ingredient list from the package below.';
+function showProduct(p) {
+  product = p;
+  const box = $('product');
+  box.hidden = !p;
+  document.querySelector('main').classList.toggle('scanned', p?.status === 'found');
+  if (!p) return;
+  box.className = 'tile product' + (p.status === 'found' || p.status === 'loading' ? '' : ' warn');
+  const date = p.updated ? new Date(p.updated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+  const old = p.updated && Date.now() - p.updated > 2 * 365 * 864e5;
+  const from = p.source ? `<p class="note">Ingredients from ${p.link ? `<a href="${html(p.link)}" target="_blank" rel="noopener noreferrer">${html(p.source)}</a>` : html(p.source)}, ${date ? 'last updated ' + html(date) : 'with no update date'}.</p>` : '';
+  const say = {
+    loading: 'Looking it up…',
+    found: `<strong>Compare this list with the package.</strong> These lists often leave out “may contain” warnings, and recipes change${old ? '. This entry is more than two years old' : ''}.`,
+    incomplete: `<strong>Not checked yet.</strong> The list below may be incomplete: ${html((p.reasons || []).join(', and '))}. Fix it from the package, then press Check this item.`,
+    unfinished: `<strong>This list may be incomplete:</strong> ${html((p.reasons || []).join(', and '))}. The result below covers only what is listed, so compare it with the package.`,
+    missing: `<strong>${p.name ? 'No ingredient list for this product.' : 'Product not found.'}</strong> Nothing has been checked. ${FALLBACK}`,
+    offline: `<strong>Could not finish the lookup.</strong> ${navigator.onLine === false ? 'There is no connection.' : 'A product database did not answer.'} Nothing has been checked. Try again, or use the package. ${FALLBACK}`,
+    problem: `<strong>${html(p.problem || '')}</strong> Nothing has been checked.`,
+  }[p.status];
+  box.innerHTML = `<span class="cap">Product${p.code ? ' · ' + html(p.code) : ''}</span>${p.name ? `<h3>${html(p.name)}</h3>` : ''}${p.brand ? `<p class="note">${html(p.brand)}</p>` : ''}<p>${say}</p>${from}`;
+}
+function resetResult() { checkedText = null; $('results').innerHTML = ''; $('updated').hidden = true; }
+
+async function useCode(raw, format, check) {
+  const id = ++lookupId;
+  // The last product's list and result must be gone before anything about a new one appears.
+  $('ing').value = ''; resetResult();
+  const { code, problem } = readCode(raw, format);
+  if (problem) { showProduct({ status: 'problem', problem }); saveDraft(); return; }
+  showProduct({ status: 'loading', code }); saveDraft();
+  $('product').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const p = await lookup(code);
+  if (id !== lookupId) return; // something newer has started
+  $('ing').value = p.text || '';
+  showProduct(p); saveDraft();
+  if (p.status === 'found') await check();
+}
+
+async function openCamera(check) {
+  if (scanning) return;
+  scanning = true;
+  const box = $('camera');
+  let cancelled = false;
+  const close = () => { cancelled = true; camera?.stop(); camera = null; if (box.open) box.close(); };
+  box.onclose = () => { close(); scanning = false; };
+  $('cam-close').onclick = close;
+  $('cam-light').hidden = true;
+  box.showModal();
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('No camera support');
+    const { startCamera } = await import('./scanner.js');
+    if (cancelled) return;
+    const cam = await startCamera($('video'), r => { close(); useCode(r.text, r.format, check); });
+    if (cancelled) { cam.stop(); return; }
+    camera = cam;
+    let lit = false;
+    $('cam-light').hidden = !cam.light;
+    $('cam-light').setAttribute('aria-pressed', 'false');
+    $('cam-light').onclick = async () => { try { await cam.light(!lit); lit = !lit; $('cam-light').setAttribute('aria-pressed', String(lit)); } catch { $('cam-light').hidden = true; } };
+  } catch (err) {
+    console.warn(err);
+    if (cancelled) return;
+    close();
+    $('ing').value = ''; resetResult(); lookupId++;
+    showProduct({ status: 'problem', problem: err.name === 'NotAllowedError'
+      ? 'The camera is blocked. Allow it in Settings → Apps → Safari → Camera, or use a photo or the number instead.'
+      : 'The camera could not start. Use a photo or type the number instead.' });
+  }
+}
+
+async function usePhoto(file, check) {
+  const id = ++lookupId;
+  $('ing').value = ''; resetResult(); showProduct({ status: 'loading' });
+  let r = null;
+  try { r = await (await import('./scanner.js')).readPhoto(file); } catch (err) { console.warn(err); }
+  if (id !== lookupId) return;
+  if (r) return useCode(r.text, r.format, check);
+  showProduct({ status: 'problem', problem: 'No single clear barcode in that photo. Try again closer and flat, or type the number.' });
+}
+
 // ---------- draft: lets an update reload the page without losing what was typed ----------
 function saveDraft() {
-  try { sessionStorage.setItem('draft', JSON.stringify({ text: $('ing').value, checked: checkedText === $('ing').value })); } catch { /* storage off */ }
+  try { sessionStorage.setItem('draft', JSON.stringify({ text: $('ing').value, checked: checkedText === $('ing').value, product: product?.status === 'loading' ? null : product })); } catch { /* storage off */ }
 }
 function takeDraft() {
   try {
@@ -98,7 +184,7 @@ async function start() {
   drawDate();
   const updates = startUpdates({
     // Never reload in the middle of typing. A checked result is fine: it gets checked again.
-    isBusy: () => $('ing').value !== '' && $('ing').value !== checkedText,
+    isBusy: () => scanning || product?.status === 'loading' || $('code').value !== '' || $('ing').value !== '' && $('ing').value !== checkedText,
     beforeReload: () => { saveDraft(); try { sessionStorage.setItem('updated', '1'); } catch { /* storage off */ } },
     onOfflineReady: () => { $('offline').textContent = 'Saved for offline use'; },
   });
@@ -107,17 +193,27 @@ async function start() {
     // An old result must never sit under new text.
     if (checkedText !== null && $('ing').value !== checkedText) { checkedText = null; $('results').innerHTML = ''; }
     $('updated').hidden = true;
+    lookupId++; showProduct(null); // the text is no longer the database's list
     saveDraft();
   });
   $('clear').addEventListener('click', () => {
-    $('ing').value = ''; checkedText = null; $('results').innerHTML = ''; $('updated').hidden = true;
+    $('ing').value = ''; $('code').value = ''; resetResult(); lookupId++; showProduct(null);
     saveDraft(); $('ing').focus();
   });
   // If newer rules are already downloaded, switch to them first. The page then reloads and re-checks.
-  const check = async () => { $('updated').hidden = true; checkedText = $('ing').value; if (!await updates.applyIfReady()) render(); };
+  const check = async () => {
+    $('updated').hidden = true;
+    if (product?.status === 'incomplete') showProduct({ ...product, status: 'unfinished' });
+    checkedText = $('ing').value;
+    if (!await updates.applyIfReady()) render();
+  };
   $('check').addEventListener('click', check);
-  $('example').addEventListener('click', () => { $('ing').value = EXAMPLE; check(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) drawDate(); });
+  $('example').addEventListener('click', () => { lookupId++; showProduct(null); $('ing').value = EXAMPLE; check(); });
+  $('scan').addEventListener('click', () => openCamera(check));
+  $('code-form').addEventListener('submit', e => { e.preventDefault(); const c = $('code').value; if (c.trim()) { $('code').blur(); useCode(c, '', check).then(() => { if ($('code').value === c && product?.code) $('code').value = ''; }); } });
+  $('photo').addEventListener('click', () => $('photo-file').click());
+  $('photo-file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) usePhoto(f, check); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) drawDate(); else if ($('camera').open) $('camera').close(); });
 
   const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -135,10 +231,11 @@ async function start() {
     $('fatal').hidden = false;
     return;
   }
-  $('check').disabled = $('example').disabled = false;
+  for (const id of ['check', 'example', 'scan', 'look', 'photo']) $(id).disabled = false;
 
   const draft = takeDraft();
   if (draft.text && !$('ing').value) $('ing').value = draft.text;
+  if (draft.product) showProduct(draft.product);
   if (draft.text && draft.checked) { render(); $('updated').hidden = !draft.updated; }
 }
 start();

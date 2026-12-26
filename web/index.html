@@ -40,7 +40,26 @@
     <p>The allergy rules did not load, so this app cannot check anything right now. Read the label yourself, then close and reopen the app.</p>
   </section>
 
-  <section class="tile" aria-labelledby="in-label">
+  <section class="tile" aria-labelledby="scan-h">
+    <h2 id="scan-h" class="cap">Scan</h2>
+    <button id="scan" class="primary big" type="button" disabled>Scan a barcode</button>
+    <form id="code-form" class="code">
+      <label class="hint" for="code">Or type the number under the bars</label>
+      <div class="row">
+        <input id="code" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="0 12345 67890 5">
+        <button id="look" type="submit" disabled>Look up</button>
+      </div>
+    </form>
+    <div class="row">
+      <button id="photo" type="button" disabled>Use a photo of the barcode</button>
+      <input id="photo-file" type="file" accept="image/*" hidden>
+    </div>
+    <p class="hint">Only the barcode number is sent, to Open Food Facts and USDA. Looking up a product needs a signal.</p>
+  </section>
+
+  <section id="product" class="tile product" aria-live="polite" hidden></section>
+
+  <section id="paste" class="tile" aria-labelledby="in-label">
     <label id="in-label" class="cap" for="ing">Ingredients</label>
     <textarea id="ing" autocomplete="off" placeholder="Paste the ingredient list, including any Contains or May contain line."></textarea>
     <div class="row">
@@ -48,7 +67,6 @@
       <button id="example" type="button" disabled>Try an example</button>
       <button id="clear" type="button">Clear</button>
     </div>
-    <p class="hint">Barcode and camera scanning are not in this version. Paste the ingredient list for now.</p>
   </section>
 
   <section id="updated" class="tile notice" role="status" hidden>
@@ -69,7 +87,7 @@
     </ol>
   </section>
 
-  <section class="tile" aria-labelledby="rules-h">
+  <section id="rules-tile" class="tile" aria-labelledby="rules-h">
     <h2 id="rules-h" class="cap">Rules in use</h2>
     <p class="hint"><strong>Draft, not yet checked against sources.</strong> These rules come from general allergen-guide knowledge and what the family has said. Check them with a doctor before relying on them.</p>
     <div id="rules"></div>
@@ -77,5 +95,17 @@
 
   <p class="foot">Version <span id="version">__VERSION__</span> · <span id="offline">Not saved for offline use yet</span></p>
 </main>
+
+<dialog id="camera" aria-label="Barcode camera">
+  <video id="video" playsinline muted></video>
+  <div class="aim" aria-hidden="true"></div>
+  <div class="cam-bar">
+    <p id="cam-hint">Fill the box with the barcode. Hold the phone about 6 inches away so it can focus.</p>
+    <div class="row">
+      <button id="cam-close" type="button">Cancel</button>
+      <button id="cam-light" type="button" aria-pressed="false" hidden>Light</button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

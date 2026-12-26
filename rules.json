@@ -88,7 +88,8 @@
             "romano",
             "pecorino",
             "swiss",
-            "dulce de leche"
+            "dulce de leche",
+            "milkfat"
           ]
         }
       ],
@@ -449,7 +450,8 @@
             "tocopherol",
             "vitamin e",
             "ascorbate",
-            "erythorbate"
+            "erythorbate",
+            "vitamin e acetate"
           ]
         },
         {
@@ -1317,7 +1319,28 @@
       "pyrophosphate",
       "selenomethionine",
       "sodium selenite",
-      "palmitate"
+      "palmitate",
+      "zinc",
+      "brown sugar syrup",
+      "cocoa nib",
+      "cacao nib",
+      "pgpr",
+      "polyglycerol polyricinoleate",
+      "potassium benzoate",
+      "magnesium oxide",
+      "copper sulfate",
+      "sodium triphosphate",
+      "monopotassium phosphate",
+      "glycerol ester of rosin",
+      "ester gum",
+      "evaporated cane juice",
+      "evaporated cane sugar",
+      "celeriac",
+      "b1",
+      "b2",
+      "b3",
+      "b6",
+      "b12"
     ],
     "kinds": [
       "extract",
@@ -1559,7 +1582,8 @@
       "prepared",
       "retention",
       "mineral nutrient",
-      "alkali"
+      "alkali",
+      "degerminated"
     ],
     "boilerplate": [
       "ingredient",
@@ -1635,7 +1659,15 @@
       "share",
       "dedicated",
       "where",
-      "products containing"
+      "products containing",
+      "to maintain freshness",
+      "to preserve freshness",
+      "to protect freshness",
+      "to retain freshness",
+      "to protect quality",
+      "to prevent separation",
+      "mineral nutrient",
+      "packaging"
     ]
   }
 }

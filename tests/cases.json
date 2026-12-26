@@ -1494,5 +1494,37 @@
       "dad": "unsure",
       "me": "unsure"
     }
+  },
+  {
+    "text": "Milkfat",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Zinc, magnesium oxide, cocoa nibs, PGPR",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Salt, BHT, to maintain freshness",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Evaporated cane sugar, brown sugar syrup",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
   }
 ]

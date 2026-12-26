@@ -12,14 +12,17 @@ A working prototype (paste-in ingredient list only) lives at https://claude.ai/a
   - `index.html`, `app.css`, `app.js`: the page. `app.js` only draws; it never decides a status.
   - `sw.js`: the service worker. Keeps one complete saved copy of the app for offline use.
   - `updates.js`: decides when a downloaded update takes over.
+  - `barcode.js`: checks and converts barcode numbers. `lookup.js`: finds ingredient lists. `scanner.js`: camera and photos.
+  - `vendor/zxing/`: the barcode reader (zxing-wasm 3.1.9), kept in the app so nothing loads from a third party.
   - `manifest.webmanifest`, `icons/`, `fonts/`: home screen name, icons and the bundled Barlow Condensed font.
+- `functions/usda.js`: a small Cloudflare function that adds the private USDA key to lookups.
 - `scripts/`: `build.mjs` makes `dist/`, `serve.mjs` previews it, `icons.mjs` redraws the icons.
-- `tests/`: 197 engine tests and 10 browser tests. Keep them green. Add a case for every rule change.
+- `tests/`: 217 logic tests and 19 browser tests. Keep them green. Add a case for every rule change.
 - `dist/`: generated. This is the only folder that goes online. Never edit it by hand.
 
 ## Commands (Node 22 or newer, no packages to install)
-- `npm test`: engine tests.
-- `npm run build`: engine tests, then `dist/`. A failing test stops the build.
+- `npm test`: engine, barcode and lookup tests.
+- `npm run build`: the same tests, then `dist/`. A failing test stops the build.
 - `npm start`: build, then preview at http://localhost:8080
 - `npm run test:app`: browser tests. Needs Playwright.
 
@@ -30,6 +33,16 @@ A working prototype (paste-in ingredient list only) lives at https://claude.ai/a
 4. It takes over right away, or on the next press of Check if someone is typing. The text is kept and checked again.
 
 A phone with no signal uses the last version it saved. The version is shown at the bottom of the app.
+
+## How a scan works
+1. The camera must read the same number twice, and its check digit must be right. Store labels and coupons are refused, because stores reuse those numbers.
+2. Open Food Facts is asked first, then USDA. Only the barcode number is sent. A reply counts only if its barcode matches.
+3. A list that looks whole is checked right away. One that looks cut off, unfinished or not in English is shown but not checked until someone presses Check.
+4. Open Food Facts allergen and "may contain" tags are added to the list. Its gluten tag counts as uncertain, because it is often a guess made from oats.
+5. The databases often leave out "may contain" lines, so every looked-up product says to compare it with the package.
+
+### USDA key
+Get a free key at https://fdc.nal.usda.gov/api-key-signup and add it in Cloudflare under Settings > Variables and Secrets as a secret named `USDA_KEY`, then redeploy. Never put it in a file here. Without it, the app uses USDA's shared demo key, which often runs out.
 
 ## Hosting
 Suggested: a private GitHub repository connected to Cloudflare Pages, so every push builds and goes live. Any static HTTPS host works, at the top of an address or in a subfolder. Build command `npm run build`, output folder `dist`. The host must not rewrite `.js`, `.mjs`, `.css` or `.json` files, because changed files fail the hash check and updates stop arriving. The site is public to anyone with the address, and it names family members and their allergies.
@@ -51,8 +64,8 @@ Suggested: a private GitHub repository connected to Cloudflare Pages, so every p
 
 ## What to build next, in order
 1. **Installable web app (PWA)** (built; not hosted yet, not yet tried on a real iPhone)**:** manifest, icons, offline shell. Host it somewhere with HTTPS. The page must update when the code is redeployed.
-2. **Barcode scanning with the camera:** use a JS library (ZXing or html5-qrcode). iOS Safari has no BarcodeDetector.
-3. **Ingredient lookup by barcode:** Open Food Facts first, USDA FoodData Central branded foods as a second source. Show which source the list came from and its last-updated date. If a product isn't found or the list looks incomplete, say so and fall back to pasting the list.
+2. **Barcode scanning with the camera** (built; not yet tried on a real iPhone)**:** use a JS library (ZXing or html5-qrcode). iOS Safari has no BarcodeDetector.
+3. **Ingredient lookup by barcode** (built; Open Food Facts tested live, USDA not yet)**:** Open Food Facts first, USDA FoodData Central branded foods as a second source. Show which source the list came from and its last-updated date. If a product isn't found or the list looks incomplete, say so and fall back to pasting the list.
 4. **Photo of the ingredient label:** text recognition as a fallback.
 5. **Edit rules in the app:** let Brandon add or remove terms and see the change applied, without a new release.
 
