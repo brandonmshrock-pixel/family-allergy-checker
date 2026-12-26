@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family allergy checker</title>
+<meta name="description" content="Checks an ingredient list against each family member's allergies.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#18201c">
+<meta name="app-version" content="__VERSION__">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<!-- iOS takes the home screen icon, name and status bar style from these tags. -->
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Allergy Check">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div class="wallpaper" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="head">
+    <div class="tile title">
+      <span class="cap">Checker</span>
+      <h1>Family<br>allergy<br>check</h1>
+    </div>
+    <div class="tile date" aria-hidden="true">
+      <span class="dow" id="dow"></span>
+      <span class="num" id="dnum"></span>
+      <span class="mon" id="dmon"></span>
+    </div>
+  </header>
+
+  <noscript><section class="tile notice bad"><p>This page needs JavaScript. Nothing has been checked.</p></section></noscript>
+  <section id="fatal" class="tile notice bad" role="alert" hidden>
+    <span class="cap">Not working</span>
+    <p>The allergy rules did not load, so this app cannot check anything right now. Read the label yourself, then close and reopen the app.</p>
+  </section>
+
+  <section class="tile" aria-labelledby="in-label">
+    <label id="in-label" class="cap" for="ing">Ingredients</label>
+    <textarea id="ing" autocomplete="off" placeholder="Paste the ingredient list, including any Contains or May contain line."></textarea>
+    <div class="row">
+      <button id="check" class="primary" type="button" disabled>Check this item</button>
+      <button id="example" type="button" disabled>Try an example</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <p class="hint">Barcode and camera scanning are not in this version. Paste the ingredient list for now.</p>
+  </section>
+
+  <section id="updated" class="tile notice" role="status" hidden>
+    <span class="cap">App updated</span>
+    <p>A new version was just installed. The result below uses it.</p>
+  </section>
+
+  <section id="results" class="stack" aria-live="polite"></section>
+
+  <p class="hint" id="reminder"><strong>Read the label yourself before anyone eats it.</strong> This app only reads the text you give it. Safe means nothing on its list was found. It never means confirmed safe.</p>
+
+  <section id="install" class="tile" aria-labelledby="install-h" hidden>
+    <h2 id="install-h" class="cap">Put this on your home screen</h2>
+    <ol class="steps">
+      <li>In Safari, tap <strong>Share</strong>.</li>
+      <li>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+      <li>Open it from the new icon once while you are online. After that it works without a signal.</li>
+    </ol>
+  </section>
+
+  <section class="tile" aria-labelledby="rules-h">
+    <h2 id="rules-h" class="cap">Rules in use</h2>
+    <p class="hint"><strong>Draft, not yet checked against sources.</strong> These rules come from general allergen-guide knowledge and what the family has said. Check them with a doctor before relying on them.</p>
+    <div id="rules"></div>
+  </section>
+
+  <p class="foot">Version <span id="version">__VERSION__</span> · <span id="offline">Not saved for offline use yet</span></p>
+</main>
+</body>
+</html>

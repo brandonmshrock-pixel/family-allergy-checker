@@ -1,0 +1,14 @@
+{
+  "name": "family-allergy-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/analyze.test.mjs",
+    "build": "npm test && node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test:app": "node --test tests/app.browser.mjs",
+    "icons": "node scripts/icons.mjs"
+  }
+}

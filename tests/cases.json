@@ -1,0 +1,1498 @@
+[
+  {
+    "text": "Water, sugar, salt",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Wheat flour, water, salt",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Milk, sugar",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Whey protein, cocoa butter",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Cocoa butter, sugar, coconut milk",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Peanut butter, salt",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Almond milk, water",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Coconut, nutmeg, water chestnuts",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Pea protein, water",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Lentils, chickpeas, black beans",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Pear juice concentrate, water",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Pearl barley, carrots",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Potato starch, salt",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Sweet potato, salt",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Yeast, flour, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Red Star yeast, rice",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Tapioca starch, water",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Cassava flour, salt",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Caramel color, water",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Corn syrup, water",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Popcorn, salt",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Dextrose, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Citric acid, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Rolled oats, honey",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Modified food starch, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Natural flavors, spices, water",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Banana, avocado, kiwi, mango",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free oats, rice flour",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Rice flour, water",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Water. May contain wheat and milk.",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Water, salt. Made in USA. Contains: milk.",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Water. Manufactured in a facility that also processes peanuts.",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Water. May contain traces of milk. Contains: wheat.",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "INGREDIENTS: ENRICHED FLOUR (WHEAT FLOUR, NIACIN), WHEY, CORN SYRUP.",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Dairy-free, gluten free, nut-free, corn free cookies: rice flour, sugar",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Butternut squash, water",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Doughnut pieces, water",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Sunflower lecithin, canola oil",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Modified food starch*, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Organic food starch, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Modified starches, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Corn-free modified food starch",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Rice starch, water",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Modified rice starch",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Modified potato starch*",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Starch from corn",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Organic wheat starch",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Rice starch and modified food starch",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Crackers",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Croutons",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Matzo",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Matzah meal",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free bread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten free crackers (rice flour)",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free bread, wheat starch",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Rice crackers",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Red Star bread machine yeast",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Cornflakes",
+    "expect": {
+      "mom": "avoid",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Corn flakes",
+    "expect": {
+      "mom": "avoid",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Oatmeal",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Feta",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Brie",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gouda",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Half & half",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Half&half",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Bun",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Burger buns",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Rusk",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Shortbread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Flatbread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gingerbread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Cookie pieces",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Cookie crumbs",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Donut",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Flour tortillas",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free shortbread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Tortilla",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Corn tortillas",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Romano",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Pecorino",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Swiss",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Dulce de leche",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Romano beans, swiss chard",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Swiss Water Process decaf coffee",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Swiss chocolate",
+    "expect": {
+      "mom": "safe",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Petit pois",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Petits pois",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Caramel, salt",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Colour: caramel",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Caramelized onions",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free crackers",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free croutons",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free matzo",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free buns",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free rusk",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free flatbread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free gingerbread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free cookie pieces",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free doughnuts",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free multigrain sandwich bread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free rice crackers",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Certified gluten free bread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Non-GMO gluten free bread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free tortilla",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free flour tortilla",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free cornflakes",
+    "expect": {
+      "mom": "avoid",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Not gluten free bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Non-gluten-free bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Not certified gluten free bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Bread and gluten-free crackers",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free crackers and bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free wheat bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free crackers, bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free sauce with bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Wheat-free bread",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free bread (barley malt)",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free bread with soy sauce",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free oat bread",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free bread. May contain wheat.",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free oatmeal",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten free rolled oats",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free oat flour",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free soy sauce",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free modified food starch",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free wheat starch",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Not gluten free oats",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Oats, gluten-free soy sauce",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free soy sauce (soybeans, wheat)",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free oats and barley",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Coloring",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Colouring",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Food coloring, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Artificial colors",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Color added",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Natural coloring",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Caramel coloring",
+    "expect": {
+      "mom": "avoid",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Caramel coloring, coloring",
+    "expect": {
+      "mom": "avoid",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "No artificial colors",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Red 40, annatto (color)",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Cookies",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Cookie dough",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Cake",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Pretzels",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Corn free cookies",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten free, cookies",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Dairy-free, nut-free cookies",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free, dairy-free cookies, pretzels",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Not gluten free, dairy free cookies",
+    "expect": {
+      "mom": "avoid",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Gluten-free cookies",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free cookie dough",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten free cake",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free pretzels",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free, dairy-free, and nut-free cookies",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Gluten-free rice cakes",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Silicon dioxide (anti-cake agent)",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Pearl sugar, silicon dioxide (anticaking agent)",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Rice cakes",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Cupcakes",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Pancakes",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Waffles",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Muffins",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Bagels",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Pizza crust",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Zorbium, water",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Zorbium (color)",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Oil",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Rice syrup",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Vegetables",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Whole grain",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Anticaking agent",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "E330",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Crème fraîche",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Pesto",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Water. May contain zorbium.",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Crust (zorbium)",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  },
+  {
+    "text": "Filling (sugar, salt)",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Filling: sugar",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Filling (milk, sugar)",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Tomatoes, tomato juice, less than 2% of: salt, calcium chloride.",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Long grain white rice enriched with iron, niacin, thiamin mononitrate and folic acid.",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Whole peeled tomatoes (tomatoes, salt, basil leaf), olive oil, fresh onions, garlic, black pepper, oregano.",
+    "expect": {
+      "mom": "safe",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Mature cheese",
+    "expect": {
+      "mom": "safe",
+      "dad": "avoid",
+      "me": "avoid"
+    }
+  },
+  {
+    "text": "Erythritol",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Vanilla extract",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Iodized salt",
+    "expect": {
+      "mom": "unsure",
+      "dad": "safe",
+      "me": "safe"
+    }
+  },
+  {
+    "text": "Anti-cake agent",
+    "expect": {
+      "mom": "unsure",
+      "dad": "unsure",
+      "me": "unsure"
+    }
+  }
+]
