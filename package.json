@@ -5,10 +5,10 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test tests/analyze.test.mjs tests/lookup.test.mjs",
+    "test": "node --test tests/analyze.test.mjs tests/lookup.test.mjs tests/label.test.mjs",
     "build": "npm test && node scripts/build.mjs",
     "start": "npm run build && node scripts/serve.mjs",
-    "test:app": "node --test tests/app.browser.mjs tests/scan.browser.mjs",
+    "test:app": "node --test tests/app.browser.mjs tests/scan.browser.mjs tests/label.browser.mjs",
     "icons": "node scripts/icons.mjs"
   }
 }

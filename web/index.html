@@ -64,6 +64,8 @@
     <textarea id="ing" autocomplete="off" placeholder="Paste the ingredient list, including any Contains or May contain line."></textarea>
     <div class="row">
       <button id="check" class="primary" type="button" disabled>Check this item</button>
+      <button id="label" type="button" disabled>Photo of the ingredient list</button>
+      <input id="label-file" type="file" accept="image/*" hidden>
       <button id="example" type="button" disabled>Try an example</button>
       <button id="clear" type="button">Clear</button>
     </div>
@@ -104,6 +106,16 @@
     <div class="row">
       <button id="cam-close" type="button">Cancel</button>
       <button id="cam-light" type="button" aria-pressed="false" hidden>Light</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="crop" aria-label="Choose the ingredient list">
+  <div class="crop-stage"><div class="crop-frame"><div class="crop-mark" hidden></div></div></div>
+  <div class="cam-bar">
+    <p>Drag a box around the ingredients. Include any Contains or May contain line, and leave out everything else.</p>
+    <div class="row">
+      <button class="crop-read primary" type="button">Read it</button>
+      <button class="crop-cancel" type="button">Cancel</button>
     </div>
   </div>
 </dialog>

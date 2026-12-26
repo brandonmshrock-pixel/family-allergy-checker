@@ -86,18 +86,28 @@ function drawDate() {
 }
 
 // ---------- scanning ----------
-const FALLBACK = 'Paste or type the ingredient list from the package below.';
+const FALLBACK = 'Take a photo of the ingredient list, or paste or type it below.';
+const PHOTO = ['reading', 'photo', 'photochecked'];
 function showProduct(p) {
   product = p;
   const box = $('product');
   box.hidden = !p;
   document.querySelector('main').classList.toggle('scanned', p?.status === 'found');
   if (!p) return;
-  box.className = 'tile product' + (p.status === 'found' || p.status === 'loading' ? '' : ' warn');
+  box.className = 'tile product' + (['found', 'loading', 'reading'].includes(p.status) ? '' : ' warn');
   const date = p.updated ? new Date(p.updated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
   const old = p.updated && Date.now() - p.updated > 2 * 365 * 864e5;
   const from = p.source ? `<p class="note">Ingredients from ${p.link ? `<a href="${html(p.link)}" target="_blank" rel="noopener noreferrer">${html(p.source)}</a>` : html(p.source)}, ${date ? 'last updated ' + html(date) : 'with no update date'}.</p>` : '';
+  const list = (title, items) => items?.length ? `<li><strong>${title}</strong> ${html(items.join(', '))}</li>` : '';
+  const hints = `<ul>${(p.notes || []).map(n => `<li>${html(n)}</li>`).join('')}${list('Hard to read:', p.doubtful)}${list('Maybe missed:', p.alsoSeen)}${list('Left out:', p.dropped)}</ul>`;
+  const button = {
+    found: ['add', 'Add a photo of the “may contain” line'], photo: ['add', 'Add another photo'], photochecked: ['add', 'Add another photo'],
+    incomplete: ['new', 'Photo of the ingredient list'], unfinished: ['new', 'Photo of the ingredient list'], missing: ['new', 'Photo of the ingredient list'], offline: ['new', 'Photo of the ingredient list'], problem: ['new', 'Photo of the ingredient list'],
+  }[p.status];
   const say = {
+    reading: `Reading the photo… ${p.progress || 0}%`,
+    photo: `<strong>Not checked yet.</strong> Compare the text below with your photo, word by word, and fix any mistakes. Then press Check this item.`,
+    photochecked: `<strong>This result covers only the words in the box below.</strong> A word the photo missed was not checked.`,
     loading: 'Looking it up…',
     found: `<strong>Compare this list with the package.</strong> These lists often leave out “may contain” warnings, and recipes change${old ? '. This entry is more than two years old' : ''}.`,
     incomplete: `<strong>Not checked yet.</strong> The list below may be incomplete: ${html((p.reasons || []).join(', and '))}. Fix it from the package, then press Check this item.`,
@@ -106,7 +116,7 @@ function showProduct(p) {
     offline: `<strong>Could not finish the lookup.</strong> ${navigator.onLine === false ? 'There is no connection.' : 'A product database did not answer.'} Nothing has been checked. Try again, or use the package. ${FALLBACK}`,
     problem: `<strong>${html(p.problem || '')}</strong> Nothing has been checked.`,
   }[p.status];
-  box.innerHTML = `<span class="cap">Product${p.code ? ' · ' + html(p.code) : ''}</span>${p.name ? `<h3>${html(p.name)}</h3>` : ''}${p.brand ? `<p class="note">${html(p.brand)}</p>` : ''}<p>${say}</p>${from}`;
+  box.innerHTML = `<span class="cap">Product${p.code ? ' · ' + html(p.code) : ''}</span>${p.name ? `<h3>${html(p.name)}</h3>` : ''}${p.brand ? `<p class="note">${html(p.brand)}</p>` : ''}<p>${say}</p>${p.status === 'photo' || p.status === 'photochecked' ? hints : ''}${from}${(p.shots || []).map(s => `<img class="shot" src="${html(s)}" alt="The part of your photo that was read">`).join('')}${button ? `<div class="row"><button type="button" data-photo="${button[0]}">${button[1]}</button></div>` : ''}`;
 }
 function resetResult() { checkedText = null; $('results').innerHTML = ''; $('updated').hidden = true; }
 
@@ -167,9 +177,53 @@ async function usePhoto(file, check) {
   showProduct({ status: 'problem', problem: 'No single clear barcode in that photo. Try again closer and flat, or type the number.' });
 }
 
+// ---------- a photo of the ingredient list ----------
+let addPhoto = false;
+async function useLabel(file) {
+  if (scanning) return;
+  scanning = true; // no app update while choosing
+  const adding = addPhoto && $('ing').value.trim() !== '', before = product, hadResult = checkedText !== null, id = ++lookupId;
+  let part, tools;
+  const fail = problem => {
+    if (id !== lookupId) return;
+    if (!adding) { showProduct({ status: 'problem', problem }); return; }
+    showProduct(before); if (hadResult) render(); // the text did not change, so put things back
+    alert(problem);
+  };
+  try {
+    const { choosePart } = await import('./cropper.js');
+    part = await choosePart($('crop'), file);
+  } catch (err) { console.warn(err); fail('That photo could not be opened. Try another one.'); return; } finally { scanning = false; }
+  if (!part || id !== lookupId) return;
+  // An answer for the old text must not stay up while new text is on its way.
+  resetResult(); if (!adding) $('ing').value = '';
+  const base = adding ? { ...before } : {};
+  showProduct({ ...base, status: 'reading' });
+  $('product').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  try {
+    tools = await Promise.all([import('./ocr.js'), import('./label.js')]);
+    const [{ prepare, readText }, { tidyLabel, doubtful }] = tools;
+    const picture = prepare(part.img, part.box), shot = await new Promise(r => picture.toBlob(r, 'image/jpeg', .8));
+    const read = await readText(picture, n => { if (id === lookupId && product?.status === 'reading') showProduct({ ...base, status: 'reading', progress: n }); });
+    if (id !== lookupId) return;
+    const { text, dropped, notes } = tidyLabel(read.text);
+    if (!text) { fail('No words could be read in that photo. Try again closer, flat and in good light.'); return; }
+    const alarming = read.alsoSeen.filter(t => analyze(t).people.some(p => p.finds.some(f => f.level === 'avoid')));
+    if (alarming.length) notes.unshift(`One reading also saw “${alarming.join('”, “')}”. Look for it on the package before trusting a Safe.`);
+    if (read.poor) notes.unshift('Much of this photo was hard to read. Take it again closer, flat and in good light.');
+    $('ing').value = adding ? $('ing').value.trimEnd() + '\n' + text : text;
+    const join = k => [...(adding && PHOTO.includes(before?.status) && before[k] || [])];
+    // The first photo's "not found" notes no longer hold once a second photo is added.
+    showProduct({ ...base, status: 'photo', notes: adding ? notes.filter(n => /hard to read|One reading/.test(n)) : notes,
+      doubtful: [...join('doubtful'), ...doubtful(read.words, text)], alsoSeen: [...join('alsoSeen'), ...read.alsoSeen], dropped: [...join('dropped'), ...dropped],
+      shots: [...join('shots'), URL.createObjectURL(shot)] });
+    saveDraft();
+  } catch (err) { console.warn(err); fail('The photo reader could not start. It needs iOS 16.4 or newer. Paste or type the list instead.'); }
+}
+
 // ---------- draft: lets an update reload the page without losing what was typed ----------
 function saveDraft() {
-  try { sessionStorage.setItem('draft', JSON.stringify({ text: $('ing').value, checked: checkedText === $('ing').value, product: product?.status === 'loading' ? null : product })); } catch { /* storage off */ }
+  try { sessionStorage.setItem('draft', JSON.stringify({ text: $('ing').value, checked: checkedText === $('ing').value, product: ['loading', 'reading'].includes(product?.status) ? null : product && { ...product, shots: [] } })); } catch { /* storage off */ }
 }
 function takeDraft() {
   try {
@@ -184,7 +238,7 @@ async function start() {
   drawDate();
   const updates = startUpdates({
     // Never reload in the middle of typing. A checked result is fine: it gets checked again.
-    isBusy: () => scanning || product?.status === 'loading' || $('code').value !== '' || $('ing').value !== '' && $('ing').value !== checkedText,
+    isBusy: () => scanning || ['loading', 'reading'].includes(product?.status) || $('code').value !== '' || $('ing').value !== '' && $('ing').value !== checkedText,
     beforeReload: () => { saveDraft(); try { sessionStorage.setItem('updated', '1'); } catch { /* storage off */ } },
     onOfflineReady: () => { $('offline').textContent = 'Saved for offline use'; },
   });
@@ -193,7 +247,10 @@ async function start() {
     // An old result must never sit under new text.
     if (checkedText !== null && $('ing').value !== checkedText) { checkedText = null; $('results').innerHTML = ''; }
     $('updated').hidden = true;
-    lookupId++; showProduct(null); // the text is no longer the database's list
+    // Fixing text read from a photo is expected, so the photo stays up to compare with.
+    // Otherwise the text is no longer the database's list.
+    if (product?.status === 'photochecked') showProduct({ ...product, status: 'photo' });
+    else if (product?.status !== 'photo') { lookupId++; showProduct(null); }
     saveDraft();
   });
   $('clear').addEventListener('click', () => {
@@ -203,6 +260,7 @@ async function start() {
   // If newer rules are already downloaded, switch to them first. The page then reloads and re-checks.
   const check = async () => {
     $('updated').hidden = true;
+    if (product?.status === 'photo') showProduct({ ...product, status: 'photochecked' });
     if (product?.status === 'incomplete') showProduct({ ...product, status: 'unfinished' });
     checkedText = $('ing').value;
     if (!await updates.applyIfReady()) render();
@@ -211,6 +269,10 @@ async function start() {
   $('example').addEventListener('click', () => { lookupId++; showProduct(null); $('ing').value = EXAMPLE; check(); });
   $('scan').addEventListener('click', () => openCamera(check));
   $('code-form').addEventListener('submit', e => { e.preventDefault(); const c = $('code').value; if (c.trim()) { $('code').blur(); useCode(c, '', check).then(() => { if ($('code').value === c && product?.code) $('code').value = ''; }); } });
+  const pickLabel = add => { addPhoto = add; $('label-file').click(); };
+  $('label').addEventListener('click', () => pickLabel(false));
+  $('product').addEventListener('click', e => { const b = e.target.closest('[data-photo]'); if (b) pickLabel(b.dataset.photo === 'add'); });
+  $('label-file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) useLabel(f); });
   $('photo').addEventListener('click', () => $('photo-file').click());
   $('photo-file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) usePhoto(f, check); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) drawDate(); else if ($('camera').open) $('camera').close(); });
@@ -231,7 +293,7 @@ async function start() {
     $('fatal').hidden = false;
     return;
   }
-  for (const id of ['check', 'example', 'scan', 'look', 'photo']) $(id).disabled = false;
+  for (const id of ['check', 'example', 'scan', 'look', 'photo', 'label']) $(id).disabled = false;
 
   const draft = takeDraft();
   if (draft.text && !$('ing').value) $('ing').value = draft.text;

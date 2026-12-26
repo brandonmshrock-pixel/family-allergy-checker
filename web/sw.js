@@ -10,6 +10,19 @@ const CACHE = PREFIX + VERSION;
 const urlOf = path => new URL(path, self.registration.scope).href;
 const KNOWN = new Set(Object.keys(FILES).map(urlOf));
 
+// A new version usually changes one or two small files. Anything identical is copied from
+// the version already on the phone, so an update does not download the large files again.
+async function alreadyHere(path) {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(PREFIX)) continue;
+    const res = await (await caches.open(name)).match(urlOf(path));
+    if (!res) continue;
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await res.clone().arrayBuffer()));
+    if ('sha256-' + btoa(String.fromCharCode(...hash)) === FILES[path]) return res;
+  }
+  return null;
+}
+
 async function download(path) {
   if (path === './') {
     // Some hosts add their own script to HTML, so check the version stamp instead of the hash.
@@ -17,6 +30,8 @@ async function download(path) {
     if (!res.ok || !(await res.clone().text()).includes(`content="${VERSION}"`)) throw new Error('Page is not version ' + VERSION);
     return res;
   }
+  const same = await alreadyHere(path);
+  if (same) return same;
   // 'integrity' makes the browser reject a file that is not exactly the one this version was built with.
   const res = await fetch(urlOf(path), { cache: 'reload', integrity: FILES[path] });
   if (!res.ok) throw new Error(path + ': HTTP ' + res.status);

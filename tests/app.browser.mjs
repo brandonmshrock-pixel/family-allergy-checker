@@ -125,3 +125,11 @@ test('works from a subfolder address', async () => {
   s2.closeAllConnections(); await new Promise(r => s2.close(r));
   await p.reload(); await checkText(p, 'Milk'); assert.equal(await status(p, 'Dad'), 'Avoid');
 });
+
+test('an update downloads only what changed', async () => {
+  await installed(page); const v1 = await version(page), asked = [];
+  server.on('request', q => asked.push(q.url));
+  addDadRule(); deploy(); await refocus(page);
+  await page.waitForFunction(v => document.querySelector('#version').textContent !== v, v1);
+  assert.ok(asked.includes('/rules.json')); assert.deepEqual(asked.filter(u => /vendor|fonts|icons/.test(u)), []);
+});
